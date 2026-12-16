@@ -1,14 +1,14 @@
-"""Local Hugging Face embeddings and LangChain retrieval for the FAQ."""
+"""Hugging Face hosted embeddings and LangChain retrieval for the FAQ."""
 
 import re
 from pathlib import Path
 
 from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_openai import OpenAIEmbeddings
 
 
-def build_faq_retriever(embedding_model: str):
+def build_faq_retriever(embedding_model: str, hf_token: str):
     faq_path = Path(__file__).resolve().parent.parent / "data" / "train_ticket_faq.md"
     if not faq_path.is_file():
         raise FileNotFoundError(f"FAQ knowledge file was not found: {faq_path}")
@@ -30,10 +30,11 @@ def build_faq_retriever(embedding_model: str):
     if not documents:
         raise ValueError(f"No FAQ sections were found in {faq_path}")
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=embedding_model,
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True},
+    embeddings = OpenAIEmbeddings(
+        model=embedding_model,
+        base_url="https://router.huggingface.co/v1",
+        api_key=hf_token,
+        check_embedding_ctx_length=False,
     )
     vector_store = InMemoryVectorStore(embedding=embeddings)
     vector_store.add_documents(documents=documents)

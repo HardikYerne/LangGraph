@@ -6,29 +6,29 @@ import os
 
 @dataclass(frozen=True)
 class Settings:
-    hf_token: str
-    hf_model_id: str
+    hf_token: str | None
+    hf_model_id: str | None
     hf_provider: str | None
     hf_embedding_model: str
 
     @classmethod
     def from_env(cls) -> "Settings":
-        token = os.getenv("HUGGINGFACEHUB_API_TOKEN") or os.getenv("HF_TOKEN") or ""
-        model_id = os.getenv("HF_MODEL_ID", "").strip()
+        token = (
+            os.getenv("HUGGINGFACEHUB_API_TOKEN")
+            or os.getenv("HF_TOKEN")
+            or ""
+        ).strip() or None
+        model_id = os.getenv("HF_MODEL_ID", "").strip() or None
         provider = os.getenv("HF_PROVIDER", "").strip() or None
         embedding_model = os.getenv(
             "HF_EMBEDDING_MODEL",
-            "sentence-transformers/all-MiniLM-L6-v2",
+            "Qwen/Qwen3-Embedding-8B",
         ).strip()
 
-        if not token:
-            raise RuntimeError(
-                "Set HUGGINGFACEHUB_API_TOKEN (or HF_TOKEN) in your environment or .env file."
-            )
-        if not model_id:
-            raise RuntimeError(
-                "Set HF_MODEL_ID to a text-generation model available to your Hugging Face account."
-            )
+        # Hugging Face's chat-completion router accepts a provider suffix in the
+        # model name, such as organization/model:provider.
+        if model_id and provider and provider.lower() != "auto" and ":" not in model_id:
+            model_id = f"{model_id}:{provider}"
 
         return cls(
             hf_token=token,

@@ -44,3 +44,5 @@ class AgentState(TypedDict, total=False):
     approval_granted: bool
     booking_receipt: BookingReceipt | None
     reply: str
+
+

@@ -6,7 +6,7 @@ from typing import Any
 
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
@@ -111,17 +111,8 @@ def _format_offers(offers: list[TrainOffer]) -> str:
 
 
 def build_agent(settings: Settings, platform: TicketPlatform):
-    endpoint = HuggingFaceEndpoint(
-        repo_id=settings.hf_model_id,
-        task="text-generation",
-        provider=settings.hf_provider,
-        max_new_tokens=512,
-        do_sample=False,
-        huggingfacehub_api_token=settings.hf_token,
-    )
-    chat_model = ChatHuggingFace(llm=endpoint)
-    retriever = build_faq_retriever(settings.hf_embedding_model)
-    rag_chain = _RAG_PROMPT | chat_model | StrOutputParser()
+    rag_chain = None
+    retriever = None
 
     def search_trains(state: AgentState) -> dict[str, Any]:
         request = state["request"]
@@ -189,6 +180,30 @@ def build_agent(settings: Settings, platform: TicketPlatform):
         }
 
     def answer_faq(state: AgentState) -> dict[str, str]:
+        nonlocal rag_chain, retriever
+
+        if not settings.hf_token or not settings.hf_model_id:
+            return {
+                "reply": (
+                    "FAQ answers use Hugging Face RAG. Set HUGGINGFACEHUB_API_TOKEN "
+                    "(or HF_TOKEN) and HF_MODEL_ID in .env. Train search and demo "
+                    "booking work without those settings."
+                )
+            }
+
+        if rag_chain is None or retriever is None:
+            chat_model = ChatOpenAI(
+                model=settings.hf_model_id,
+                base_url="https://router.huggingface.co/v1",
+                api_key=settings.hf_token,
+                temperature=0,
+            )
+            retriever = build_faq_retriever(
+                settings.hf_embedding_model,
+                settings.hf_token,
+            )
+            rag_chain = _RAG_PROMPT | chat_model | StrOutputParser()
+
         documents = retriever.invoke(state["user_input"])
         context = "\n\n".join(document.page_content for document in documents)
         answer = rag_chain.invoke(
