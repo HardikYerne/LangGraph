@@ -222,3 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .env
+
+# Chatbot answers prepared at startup
+.answer_cache.json

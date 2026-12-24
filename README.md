@@ -11,7 +11,7 @@
 
 # Learn LangGraph visually
 
-LangGraph is a Python library for building AI workflows and agents as **graphs**. This repository teaches it in three ways: animated 3D diagrams, ten small notebooks, and a complete train ticket agent.
+LangGraph is a Python library for building AI workflows and agents as **graphs**. This repository teaches it in three ways: animated 3D diagrams, ten small notebooks, and two complete projects: a train ticket agent and a personal chatbot.
 
 Every animation uses the same picture:
 
@@ -34,7 +34,7 @@ Every animation uses the same picture:
 | [5. Loops](#5-loops) | [11. Long-term memory](#11-long-term-memory) | |
 | [6. Reducers](#6-reducers) | | |
 
-**Using this repository:** [Quick start](#quick-start) · [Notebooks](#notebooks) · [Train ticket agent](#project-train-ticket-agent) · [Author](#author)
+**Using this repository:** [Quick start](#quick-start) · [Notebooks](#notebooks) · [Train ticket agent](#project-train-ticket-agent) · [Personal chatbot](#project-personal-chatbot) · [Author](#author)
 
 ## Quick start
 
@@ -485,7 +485,7 @@ The [official LangGraph documentation](https://docs.langchain.com/oss/python/lan
 | [5_UPSC_eassy_workflw](5_UPSC_eassy_workflw.ipynb) | Parallel LLM reviews, structured output, reducers | `OPENAI_API_KEY` |
 | [6_quadratic_quation](6_quadratic_quation.ipynb) | Conditional edges | None |
 | [7_post_generater](7_post_generater.ipynb) | Evaluator-optimizer loop, rate limits | `GEMINI_API_KEY` |
-| [8_chatbot_workflow](8_chatbot_workflow.ipynb) | Chatbot with memory | `GEMINI_API_KEY` |
+| [8_chatbot_workflow](8_chatbot_workflow.ipynb) | Chatbot with memory, streaming, a web API. The finished version is the [personal chatbot](#project-personal-chatbot) | `GEMINI_API_KEY` |
 | [9_presistance](9_presistance.ipynb) | Threads, crash recovery, human review, time travel | `GEMINI_API_KEY` |
 
 # Project: train ticket agent
@@ -561,6 +561,69 @@ Search and demo booking work without any key. For FAQ answers, set these values 
 Implement `TicketPlatform` with the platform's official search and booking APIs, then replace `MockTicketPlatform` in [cli.py](train_ticket_agent/cli.py). The graph still asks for confirmation before it calls `book_ticket`.
 
 You will need the platform's API documentation, its authentication method, the search, fare and booking endpoints, the required passenger fields, and a test account. Keep API secrets in environment variables, not in source files.
+
+# Project: personal chatbot
+
+A web chatbot that answers questions about Hardik Yerne: projects, skills, studies and competitions. It replies in English, Hindi or Hinglish, using only the facts in one JSON file.
+
+```mermaid
+flowchart LR
+    P[Web page] -->|question| A[FastAPI]
+    A --> N[chat_node]
+    N --> Q{Answer saved?}
+    Q -->|yes| R[Saved answer]
+    Q -->|no| G[Gemini]
+    G -.->|fails or hangs| B[Backup Gemini model]
+    R --> W[Answer shown on the page]
+    G --> W
+    B --> W
+```
+
+### Run it
+
+1. Do the [quick start](#quick-start), then add your Gemini key to a `.env` file in the main folder:
+
+   ```
+   GEMINI_API_KEY=your-key
+   ```
+
+2. Start the backend. It also serves the page:
+
+   ```bash
+   python chatbot_backend.py
+   ```
+
+3. Open http://127.0.0.1:8000. Press `Ctrl+C` in the terminal to stop.
+
+If you see `only one usage of each socket address`, port 8000 is already in use. Stop the other program (often notebook 8), or change `PORT` in [chatbot_backend.py](chatbot_backend.py).
+
+### How it works
+
+| Feature | How it is done |
+|---|---|
+| Memory | `MemorySaver` keeps each conversation under its `thread_id`. Refreshing the page keeps the chat; restarting the backend clears it |
+| Streaming | `chatbot.stream(..., stream_mode="messages")` sends the answer as it is written |
+| Facts only | The whole profile is in the system prompt, with rules to say when something is unknown and to decline other topics |
+| Speed | Answers to the suggested questions are prepared at the first start and sent instantly. New questions usually take 1.5 to 3 seconds |
+| Reliability | If the main model fails or sends nothing for 6 seconds, a second model answers |
+
+### Make it yours
+
+1. Replace the contents of [hardik_yerne_profile.json](data/hardik_yerne_profile.json) with your own facts. You can choose your own fields, because the model reads the file as text.
+2. In [chatbot_backend.py](chatbot_backend.py), change the name and GitHub link in `SYSTEM_PROMPT`, and the questions in `SUGGESTED`.
+3. In [index.html](chatbot_ui/index.html), change the name and link, and put the same questions in `QUESTIONS`. The colours are at the top of the file.
+
+### Code map
+
+| File | Purpose |
+|---|---|
+| [chatbot_backend.py](chatbot_backend.py) | The graph, saved answers and web API |
+| [index.html](chatbot_ui/index.html) | The chat page, with no build step |
+| [hardik_yerne_profile.json](data/hardik_yerne_profile.json) | The facts the chatbot can use |
+| [8_chatbot_workflow.ipynb](8_chatbot_workflow.ipynb) | An earlier notebook version of the backend, without the speed and backup features |
+
+> [!NOTE]
+> The backend only accepts connections from your own computer. Before you put it online, add a limit on how many questions each visitor can ask, so nobody uses up your Gemini quota.
 
 # Edit the animations
 

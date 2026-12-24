@@ -1,0 +1,521 @@
+{
+  "profile_metadata": {
+    "document_title": "Hardik Yerne - Personal and Technical Profile",
+    "version": "1.0",
+    "compiled_on": "2026-12-25",
+    "purpose": "Structured profile compiled from information Hardik has shared in ChatGPT conversations.",
+    "accuracy_note": "This file separates stated facts, project descriptions, plans, and reported progress. Some project statuses may have changed since they were last discussed.",
+    "unknown_fields_policy": "Information not explicitly provided is omitted or marked unknown rather than inferred."
+  },
+  "identity": {
+    "full_name": "Hardik Yerne",
+    "professional_interests": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "Large Language Models",
+      "Natural Language Processing",
+      "MLOps",
+      "Software and AI application development"
+    ],
+    "github_username": "HardikYerne",
+    "location_context_previously_shared": {
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "country": "India",
+      "note": "Previously shared as profile/location context; not treated as a verified current address."
+    }
+  },
+  "education": [
+    {
+      "qualification": "Bachelor of Technology (B.Tech)",
+      "field": "Computer Science",
+      "institution": "J D College of Engineering and Management",
+      "expected_completion_year": 2028,
+      "status_as_last_shared": "Student"
+    }
+  ],
+  "professional_summary": {
+    "description": "Computer Science student focused on AI and machine learning, with practical project work spanning computer vision, LLM applications, RAG systems, backend services, automation, and full-stack product development.",
+    "areas_of_focus": [
+      "Building and evaluating machine learning models",
+      "Developing AI-powered applications",
+      "Designing RAG and agent-based systems",
+      "Working with local and open-source LLMs",
+      "Deploying and operating backend services",
+      "Learning system design and MLOps practices"
+    ]
+  },
+  "internships_and_programs": [
+    {
+      "organization": "InternSpark",
+      "role": "Machine Learning Intern",
+      "mentor": "Akash Dubey",
+      "start_date_shared": "2026-06-01",
+      "status_note": "Selection was shared; completion status was not established."
+    },
+    {
+      "organization": "UptoSkills",
+      "role": "Machine Learning Intern",
+      "status_note": "Selection was shared; dates and completion status were not established."
+    }
+  ],
+  "achievements_and_competitions": [
+    {
+      "name": "Kaggle BirdCLEF+ 2026",
+      "achievement": "Bronze Medal",
+      "rank": 364,
+      "teams_or_entries": 4243,
+      "teammate_mentioned": "Shardul Salodkar"
+    },
+    {
+      "name": "NVIDIA Nemotron Model Reasoning Challenge",
+      "participation_note": "Mentioned as a competition of interest/participation; placement was not provided."
+    },
+    {
+      "name": "Kaggle competitions",
+      "participation_note": "Has discussed participating in Kaggle competitions, including a breast cancer progression survival-analysis competition."
+    }
+  ],
+  "technical_skills_and_tools": {
+    "programming_and_data": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "machine_learning_and_deep_learning": [
+      "Machine Learning",
+      "Deep Learning",
+      "Convolutional Neural Networks (CNNs)",
+      "EfficientNetB0",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "Transfer Learning",
+      "Model Evaluation",
+      "Feature Engineering"
+    ],
+    "computer_vision": [
+      "OpenCV",
+      "Ultralytics YOLOv8",
+      "Roboflow",
+      "Image Classification",
+      "Object Detection"
+    ],
+    "llm_nlp_and_rag": [
+      "Natural Language Processing",
+      "Large Language Models",
+      "RAG",
+      "LangChain",
+      "LangGraph",
+      "Haystack",
+      "Hugging Face",
+      "LoRA",
+      "QLoRA",
+      "Ollama",
+      "MCP (Model Context Protocol)"
+    ],
+    "backend_and_web": [
+      "FastAPI",
+      "Uvicorn",
+      "Node.js",
+      "TypeScript",
+      "Next.js",
+      "React",
+      "React Native",
+      "Expo"
+    ],
+    "databases_and_storage": [
+      "MongoDB",
+      "MongoDB Atlas",
+      "PostgreSQL",
+      "Redis",
+      "MinIO",
+      "Amazon S3"
+    ],
+    "mlops_and_infrastructure": [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "Git",
+      "DVC",
+      "MLflow",
+      "CI/CD"
+    ],
+    "automation_and_messaging": [
+      "Celery",
+      "Twilio",
+      "Brevo",
+      "Gmail SMTP",
+      "n8n"
+    ],
+    "real_time_and_voice_technology_interests": [
+      "WebRTC",
+      "WebSockets",
+      "Twilio Voice",
+      "SIP",
+      "Deepgram",
+      "Silero VAD",
+      "Text-to-Speech systems"
+    ]
+  },
+  "projects": [
+    {
+      "name": "CropCare AI / Crop Disease Detection",
+      "category": "AI, computer vision, agriculture",
+      "description": "Crop disease detection application using image-based deep learning, with an intended workflow for disease identification and treatment guidance.",
+      "technology_stack_mentioned": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "EfficientNetB0",
+        "FastAPI",
+        "Docker",
+        "AWS S3",
+        "DVC",
+        "Ollama"
+      ],
+      "features_or_goals": [
+        "Crop disease classification",
+        "Image-based diagnosis",
+        "Treatment or prescription guidance",
+        "Support for Indian languages",
+        "Model and dataset versioning",
+        "API-based inference"
+      ],
+      "status_note": "Project and architecture were discussed; current deployment and completion status are not confirmed."
+    },
+    {
+      "name": "KisanSathi",
+      "category": "Agriculture technology / farmer application",
+      "description": "A farmer-focused mobile application concept combining crop intelligence, disease detection, recommendations, and agricultural information.",
+      "technology_stack_mentioned": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "MongoDB Atlas"
+      ],
+      "features_or_goals": [
+        "Plant disease detection using images or video",
+        "Fertilizer recommendations",
+        "Soil and crop recommendations",
+        "Weather and irrigation intelligence",
+        "Map of fertilizer shops",
+        "Government scheme information",
+        "Multilingual and voice-friendly interaction"
+      ],
+      "status_note": "Requirements and technology choices were discussed; implementation status is not confirmed."
+    },
+    {
+      "name": "LUCOUS",
+      "category": "Education platform / LMS",
+      "description": "Education platform for students, teachers, schools, and parents, with multi-board support and a platform-information chatbot.",
+      "technology_stack_mentioned": [
+        "Next.js",
+        "MongoDB Atlas",
+        "MongoDB Atlas Vector Search",
+        "RAG",
+        "Redis",
+        "TypeScript"
+      ],
+      "chatbot_scope": "The chatbot is intended to answer questions about the LUCOUS platform rather than provide general academic answers.",
+      "features_or_goals": [
+        "Role-aware experiences for students, teachers, parents, and administrators",
+        "Platform information chatbot",
+        "Vector search and retrieval-augmented generation",
+        "Multilingual responses",
+        "Streaming responses",
+        "Feedback using thumbs-up and thumbs-down",
+        "Floating chatbot widget",
+        "Theme support"
+      ],
+      "design_detail": "A LUCOUS wordmark color sequence was specified: L blue, U orange, C yellow, O blue, U green, S orange.",
+      "status_note": "Backend development, testing, database configuration, and frontend work have been discussed. Do not assume all features are complete."
+    },
+    {
+      "name": "Fobre - AI & Tech News App",
+      "category": "News platform / AI application",
+      "description": "A news platform focused on AI and technology, with technical reading and publishing-oriented features.",
+      "technology_stack_mentioned": [
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Ollama",
+        "MinIO",
+        "S3-compatible storage"
+      ],
+      "features_or_goals": [
+        "Updated AI and technology news",
+        "Domain-specific news",
+        "Technical blog reading",
+        "Writing and publishing",
+        "Option to publish Git repository links",
+        "Potential news classification model"
+      ],
+      "status_note": "Frontend and backend development were discussed. Previously reported configuration and runtime issues included missing environment variables, Redis connectivity, and authentication/build dependencies."
+    },
+    {
+      "name": "MidTalk - Private Collaboration Platform",
+      "category": "Communication and collaboration software",
+      "description": "A private collaboration platform with messaging, contacts, calls, meetings, calendar, files, communities, and organizations.",
+      "technology_stack_mentioned": [
+        "Next.js",
+        "Node.js",
+        "TypeScript",
+        "Prisma",
+        "MongoDB",
+        "Redis",
+        "ioredis",
+        "MinIO",
+        "S3",
+        "LiveKit",
+        "Yjs"
+      ],
+      "features_or_goals": [
+        "Chat and contact management",
+        "Contact requests",
+        "Calls and meetings",
+        "Calendar",
+        "File management",
+        "Communities and organizations",
+        "End-to-end encryption using Signal Protocol",
+        "LiveKit-based meetings",
+        "Yjs collaborative editing",
+        "VS Code extension integration"
+      ],
+      "status_note": "Architecture and implementation were discussed. Redis setup was reported complete, but backend connectivity and runtime health were not confirmed at the last recorded update. MongoDB DNS and Redis URL errors were also discussed."
+    },
+    {
+      "name": "Bulk Messenger / Hybrid Bulk Messaging Platform",
+      "category": "Messaging automation",
+      "description": "A campaign API for sending email, SMS, and WhatsApp messages to recipients imported from CSV files.",
+      "technology_stack_mentioned": [
+        "Python",
+        "Celery",
+        "Redis",
+        "Twilio",
+        "Brevo",
+        "Gmail SMTP",
+        "Meta/provider adapters"
+      ],
+      "features_or_goals": [
+        "CSV recipient ingestion",
+        "Campaign creation",
+        "Email, SMS, and WhatsApp channels",
+        "Recipient validation and persistence",
+        "Asynchronous task processing",
+        "Campaign tracking"
+      ],
+      "status_note": "A unified campaign API and service design were discussed. A preference for targeted debugging and preserving working Brevo/email configuration was explicitly stated."
+    },
+    {
+      "name": "LLM From Scratch",
+      "category": "LLM education and implementation",
+      "description": "A learning and implementation project covering the components of a language model from text processing through transformer architecture and training.",
+      "topics": [
+        "Text processing",
+        "Tokenization",
+        "Vocabulary construction",
+        "Embeddings",
+        "Positional encoding",
+        "Self-attention",
+        "Multi-head attention",
+        "Transformer blocks",
+        "GPT architecture",
+        "Training",
+        "Fine-tuning"
+      ],
+      "status_note": "Learning and coding work were discussed, including text-processing implementation and debugging."
+    },
+    {
+      "name": "Car Model Detection and Classification",
+      "category": "Computer vision",
+      "technology_stack_mentioned": [
+        "YOLOv8",
+        "Roboflow",
+        "OpenCV",
+        "Google Colab"
+      ],
+      "dataset_or_environment_mentioned": [
+        "UA-DETRAC dataset",
+        "Tesla T4 GPU in Colab"
+      ],
+      "status_note": "Dataset preparation and model-training configuration were discussed; final performance was not provided."
+    },
+    {
+      "name": "Kidney Tumor Classification",
+      "category": "Medical image classification",
+      "description": "A kidney tumor classification project/repository was mentioned.",
+      "status_note": "Detailed architecture and completion status were not provided."
+    },
+    {
+      "name": "Voice AI Assistant / Hexa",
+      "category": "Voice assistant and agent systems",
+      "description": "A desktop voice-assistant concept using a local LLM and tool/agent orchestration.",
+      "technology_stack_mentioned": [
+        "Ollama",
+        "LangChain",
+        "LangGraph",
+        "FastAPI",
+        "WebSockets",
+        "Twilio Voice",
+        "Deepgram",
+        "Text-to-Speech systems"
+      ],
+      "features_or_goals": [
+        "Voice interaction",
+        "Local AI model",
+        "Privacy-oriented processing",
+        "Memory",
+        "Desktop control",
+        "Real-time monitoring",
+        "Tool calling and agent workflows"
+      ],
+      "status_note": "Concept and architecture were discussed; implementation status is not confirmed."
+    },
+    {
+      "name": "Pokemon TCG Agent",
+      "category": "AI agent",
+      "description": "A project repository that was discussed while troubleshooting GitHub publishing.",
+      "status_note": "Repository push issues were discussed; project functionality was not documented."
+    },
+    {
+      "name": "Credit Scoring Model",
+      "category": "Machine learning",
+      "description": "A credit-scoring project was referenced in earlier profile context.",
+      "status_note": "No detailed implementation or evaluation information was available."
+    }
+  ],
+  "open_source_and_community_contributions": [
+    {
+      "project": "Hugging Face Transformers",
+      "pull_request": 51870,
+      "contribution": "Fixed a NameError in TableQuestionAnsweringPipeline when the answer is empty and modified regression tests.",
+      "scope_note": "The intended final PR scope was the bug fix and regression test; an unrelated README modification was to be excluded.",
+      "date_discussed": "2026-12-07"
+    }
+  ],
+  "learning_and_development_interests": [
+    "Data structures and algorithms",
+    "Python programming",
+    "System design: high-level design and low-level design",
+    "Networking and communication in distributed systems",
+    "Docker and Kubernetes",
+    "Redis and caching",
+    "CI/CD",
+    "RAG architecture",
+    "LangChain and LangGraph",
+    "MCP servers and integrations",
+    "LLM fine-tuning",
+    "LoRA and QLoRA",
+    "MLOps",
+    "Cloud deployment",
+    "Real-time voice and WebRTC systems",
+    "Survival analysis and tabular machine learning for Kaggle competitions"
+  ],
+  "working_preferences_explicitly_shared": [
+    "Prefers local or offline LLMs such as Ollama when practical, partly to avoid API costs and preserve privacy.",
+    "For debugging requests, prefers targeted changes rather than rebuilding an entire project.",
+    "Wants existing working configuration preserved when asking for a specific fix.",
+    "Values precise, project-specific technical guidance and does not want unrelated changes."
+  ],
+  "content_and_education_work": {
+    "topics": [
+      "Educational video scripts for school classes",
+      "Mathematics and science lessons",
+      "Hinglish educational scripts",
+      "Video titles, descriptions, thumbnails, and playlists",
+      "System design educational video series"
+    ],
+    "format_preferences_seen_in_requests": [
+      "Often asks for scripts in a consistent format across classes and subjects.",
+      "Has requested concise scripts and limited text in presentation slides."
+    ]
+  },
+  "deployment_and_development_experience_discussed": {
+    "platforms_and_tools": [
+      "Vercel",
+      "Netlify",
+      "GitHub",
+      "Google Colab",
+      "Docker",
+      "Ubuntu on WSL",
+      "Windows PowerShell"
+    ],
+    "issues_previously_troubleshot": [
+      "Git identity and GitHub push/authentication issues",
+      "Large Git files and Git LFS",
+      "Python dependency and package-version conflicts",
+      "Hugging Face and Ollama integration issues",
+      "Next.js build and missing dependency issues",
+      "Missing environment variables",
+      "MongoDB connection and DNS issues",
+      "Redis connection and URL configuration issues",
+      "Prisma schema and generation issues",
+      "Vercel deployment configuration"
+    ]
+  },
+  "current_or_recent_competition_context": [
+    {
+      "name": "Breast Cancer Progression Prediction Kaggle Competition",
+      "task": "Predict progression-free survival risk using patient history and features observed through Day 99.",
+      "data_context_shared": {
+        "training_patients": 1146,
+        "training_study_type": 2,
+        "hidden_test_patients_approx": 920,
+        "hidden_test_study_types": [
+          1,
+          2
+        ],
+        "evaluation_metric": "Domain-Stratified Harrell's Concordance Index"
+      },
+      "approach_discussed": [
+        "Patient-level feature engineering",
+        "Groupby aggregation",
+        "Pivot tables where appropriate",
+        "Multi-hot encoding",
+        "Longitudinal feature aggregation",
+        "Survival models and risk ranking",
+        "Cross-study distribution-shift analysis"
+      ],
+      "status_note": "Dataset description and initial train.csv feature-engineering approach were discussed; no model result was provided."
+    }
+  ],
+  "certifications_and_courses_mentioned": [
+    {
+      "name": "Machine Learning Graph",
+      "provider": "Simplilearn",
+      "note": "Certificate mentioned for portfolio; exact certificate title/date not verified."
+    },
+    {
+      "name": "Data Science",
+      "provider": "L&T",
+      "note": "Certificate mentioned for portfolio; exact certificate title/date not verified."
+    },
+    {
+      "name": "Kaggle BirdCLEF+ 2026",
+      "provider": "Kaggle",
+      "note": "Bronze Medal achievement; listed separately under competitions."
+    }
+  ],
+  "information_not_provided_or_not_verified": [
+    "Date of birth",
+    "Phone number",
+    "Personal email address",
+    "Full residential address",
+    "Verified LinkedIn URL",
+    "Verified GitHub profile URL",
+    "Complete employment history",
+    "Exact internship completion dates and outcomes",
+    "Detailed metrics and deployment status for every project",
+    "Complete list of certificates with issue dates"
+  ]
+}
