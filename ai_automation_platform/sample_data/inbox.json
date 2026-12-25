@@ -1,0 +1,24 @@
+{
+  "emails": [
+    {"id": "demo-1", "thread_id": "t-1", "sender": "Priya Nair <priya.nair@brightlabs.example>", "subject": "Interview invitation: Backend Intern", "hours_ago": 5, "unread": true,
+     "body": "Hi,\n\nThank you for applying for the Backend Intern role at Bright Labs. We would like to invite you to a 45-minute video interview. Could you confirm whether tomorrow at 15:00 or the day after at 11:00 works for you? Please reply by the end of today so we can book the panel.\n\nPlease also send your latest resume.\n\nRegards,\nPriya Nair"},
+    {"id": "demo-2", "thread_id": "t-2", "sender": "Cloudhost Billing <billing@cloudhost.example>", "subject": "URGENT: payment failed, service stops in 24 hours", "hours_ago": 3, "unread": true,
+     "body": "Your last payment of $12.00 failed. Update your payment method within 24 hours or your server 'portfolio-prod' will be suspended."},
+    {"id": "demo-3a", "thread_id": "t-3", "sender": "Marco Silva <marco@teamorbit.example>", "subject": "Q1 report draft", "hours_ago": 80, "unread": false,
+     "body": "Hey, I started the Q1 report. I will take sections 1 and 2. Can you take the metrics section?"},
+    {"id": "demo-3b", "thread_id": "t-3", "sender": "Marco Silva <marco@teamorbit.example>", "subject": "Re: Q1 report draft", "hours_ago": 60, "unread": true,
+     "body": "Following up on this. Can you send me the metrics section in the next three days? The client review is right after. Also, should we include churn numbers or leave them for the appendix?"},
+    {"id": "demo-4", "thread_id": "t-4", "sender": "LearnGraph Academy <courses@learngraph.example>", "subject": "Your week 4 assignment is open", "hours_ago": 20, "unread": true,
+     "body": "Week 4, 'Persistence and human-in-the-loop', is now open. The assignment is due in five days. Lecture slides and the starter notebook are on the course page."},
+    {"id": "demo-5", "thread_id": "t-5", "sender": "Anita <anita@family.example>", "subject": "Dinner on Sunday?", "hours_ago": 9, "unread": true,
+     "body": "We are planning dinner at home on Sunday around 7. Are you coming? Tell me if you want me to make biryani!"},
+    {"id": "demo-6", "thread_id": "t-6", "sender": "ShopKart <offers@shopkart.example>", "subject": "50% off everything this weekend", "hours_ago": 7, "unread": true,
+     "body": "The biggest sale of the season is here. Use code SAVE50 at checkout. Ends Sunday."},
+    {"id": "demo-7", "thread_id": "t-7", "sender": "GitForge <noreply@gitforge.example>", "subject": "Build passed on main", "hours_ago": 2, "unread": true,
+     "body": "Build #482 passed on branch main in 3m 12s. No action is needed."}
+  ],
+  "events": [
+    {"title": "Team standup", "in_hours": 18},
+    {"title": "Client review: Q1 report", "in_hours": 92}
+  ]
+}

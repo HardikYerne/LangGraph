@@ -34,7 +34,7 @@ Every animation uses the same picture:
 | [5. Loops](#5-loops) | [11. Long-term memory](#11-long-term-memory) | |
 | [6. Reducers](#6-reducers) | | |
 
-**Using this repository:** [Quick start](#quick-start) · [Notebooks](#notebooks) · [Train ticket agent](#project-train-ticket-agent) · [Personal chatbot](#project-personal-chatbot) · [Author](#author)
+**Using this repository:** [Quick start](#quick-start) · [Notebooks](#notebooks) · [Train ticket agent](#project-train-ticket-agent) · [Personal chatbot](#project-personal-chatbot) · [AI automation platform](ai_automation_platform/README.md) · [Author](#author)
 
 ## Quick start
 

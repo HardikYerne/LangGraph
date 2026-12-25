@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation agents</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8f5d0'/><path d='M9 23l7-15 7 15M12 18h8' stroke='black' stroke-width='3' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Automation agents</h1>
+  <p id="modes"></p>
+  <nav aria-label="Sections">
+    <button data-view="assistant">Assistant</button>
+    <button data-view="posts">Posts</button>
+    <button data-view="inbox">Inbox</button>
+    <button data-view="schedule">Schedule</button>
+    <button data-view="accounts">Accounts</button>
+    <button data-view="activity">Activity</button>
+  </nav>
+</header>
+<aside id="notices" aria-live="polite" hidden></aside>
+<main>
+  <section id="assistant">
+    <div id="log" aria-live="polite">
+      <div class="empty" id="starters">
+        <h2>What should the agents do?</h2>
+        <p>Describe it in your own words. Posts and email replies wait for your approval.</p>
+        <div class="row">
+          <button>Research AI agents and write a LinkedIn and X post about them</button>
+          <button>Check my inbox and give me a briefing</button>
+          <button>Draft a LinkedIn post about Python every Monday at 9:00</button>
+        </div>
+      </div>
+    </div>
+    <form id="chat">
+      <label class="sr" for="message">Your request</label>
+      <textarea id="message" rows="2" maxlength="20000" required placeholder="Write a post about…"></textarea>
+      <button class="main">Send</button>
+      <button type="button" id="fresh">New chat</button>
+    </form>
+  </section>
+
+  <section id="posts" hidden>
+    <div class="head"><h2>Posts</h2>
+      <label>Show <select id="filter"><option value="">all</option><option value="draft">to review</option><option value="approved">approved</option><option value="done">published</option><option value="failed">failed</option></select></label>
+    </div>
+    <div id="post-list" class="grid"></div>
+  </section>
+
+  <section id="inbox" hidden>
+    <div class="head"><h2>Inbox</h2>
+      <button id="check" class="main">Check now</button><button id="brief">Daily briefing</button>
+      <label>Show <select id="mail-filter"><option value="">all</option><option value="important">important</option><option value="reply">waiting for reply</option><option>urgent</option><option>work</option><option>educational</option><option>personal</option><option>promotional</option><option>notification</option></select></label>
+    </div>
+    <pre id="briefing" hidden></pre>
+    <div id="mail-list"></div>
+  </section>
+
+  <section id="schedule" hidden>
+    <div class="head"><h2>Schedule</h2></div>
+    <form id="job" class="fields">
+      <label>Task <select id="kind"><option value="create_posts">Draft posts</option><option value="email_check">Check inbox</option><option value="daily_briefing">Email briefing</option></select></label>
+      <label>Repeat <select id="frequency"><option value="daily">every day</option><option value="weekly">on chosen days</option><option value="hourly">every few hours</option></select></label>
+      <label id="time-field">Time <input id="time" type="time" value="09:00" required></label>
+      <label id="hours-field" hidden>Hours between runs <input id="hours" type="number" min="1" max="168" value="4"></label>
+      <fieldset id="days-field" hidden><legend>Days</legend><span id="days"></span></fieldset>
+      <label id="topic-field" class="wide">Topic <input id="topic" maxlength="2000" placeholder="A practical Python tip"></label>
+      <fieldset id="platform-field"><legend>Platforms</legend><span id="platforms"></span>
+        <label class="tick"><input type="checkbox" id="use-research"> research first</label></fieldset>
+      <button class="main">Add</button>
+    </form>
+    <h3>Recurring tasks</h3><div id="job-list"></div>
+    <h3>Scheduled posts</h3><div id="planned"></div>
+  </section>
+
+  <section id="accounts" hidden>
+    <div class="head"><h2>Accounts</h2></div>
+    <p>Posts with an account are really published after you approve them. Posts without one are only simulated.</p>
+    <div id="account-list"></div>
+    <h3>Connect an account</h3>
+    <form id="connect" class="fields" autocomplete="off">
+      <label>Platform <select id="account-platform"></select></label>
+      <span id="account-fields" class="fields wide"></span>
+      <button class="main">Check and connect</button>
+    </form>
+    <p id="account-help" class="meta"></p>
+  </section>
+
+  <section id="activity" hidden>
+    <div class="head"><h2>Activity</h2></div>
+    <div id="history"></div>
+    <h3>Remembered preferences</h3><div id="memory"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
